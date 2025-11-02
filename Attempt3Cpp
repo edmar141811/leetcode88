@@ -1,0 +1,23 @@
+/*
+Runtime 0 ms
+Beats 100.00%
+
+Memory 11.27 MB
+Beats 99.96%
+
+Both time and memory are great, might try and redo in Java
+*/
+class Solution {
+public:
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+      //adding all numbers up to m for nums 1 and all numbers for n in num2
+        nums1.insert(nums1.begin()+m, nums2.begin(), nums2.begin()+n); 
+        //using a premade sort to organize before looping through
+        sort(nums1.begin(), nums1.begin()+(m+n));
+        //how many nums to subtract
+        int looptrack = (nums1.size()-(m+n));
+        for(int i=0; i < looptrack; i++){
+            nums1.pop_back();
+        }
+    }
+};
